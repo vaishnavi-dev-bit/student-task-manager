@@ -1,0 +1,14 @@
+[
+    {
+        "name": "study python",
+        "completed": false
+    },
+    {
+        "name": "GATE practice",
+        "completed": true
+    },
+    {
+        "name": "Interview",
+        "completed": false
+    }
+]

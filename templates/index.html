@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Task Manager</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Task Manager</h1>
+
+        <p class="subtitle">Manage your daily tasks easily!</p>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- Add Task Section -->
+
+        <section class="task-section">
+
+            <h2>Add a New Task</h2>
+
+            <form action="{{ url_for('add_task') }}" method="POST">
+
+                <input
+                    type="text"
+                    name="task_name"
+                    placeholder="Enter your task"
+                    required
+                >
+
+                <button type="submit">Add Task</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- View Tasks Section -->
+
+        <section class="task-section">
+
+            <h2>My Tasks</h2>
+
+            {% if tasks %}
+
+                <ul class="task-list">
+
+                    {% for task in tasks %}
+
+                        <li class="task-item">
+
+                            <div class="task-info">
+
+                                <span class="task-name">
+                                    {{ task.name }}
+                                </span>
+
+                                {% if task.completed %}
+
+                                    <span class="completed">
+                                        Completed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="pending">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="task-actions">
+
+                                {% if not task.completed %}
+
+                                    <form
+                                        action="{{ url_for('complete_task', task_id=task.id) }}"
+                                        method="POST"
+                                    >
+                                        <button type="submit" class="complete-btn">
+                                            Complete
+                                        </button>
+                                    </form>
+
+                                {% endif %}
+
+
+                                <form action="{{ url_for('delete_task', task_id=task.id) }}"
+      method="POST"
+      onsubmit="return confirm('Are you sure you want to delete this task?');">
+
+    <button type="submit" class="delete-btn">Delete</button>
+
+</form>
+
+                            </div>
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p class="empty-message">No tasks available!</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Task Summary Section -->
+
+        <section class="task-section">
+
+            <h2>Task Summary</h2>
+
+            <a href="{{ url_for('task_summary') }}" class="summary-link">
+                View Task Summary
+            </a>
+
+            {% if total is defined %}
+
+                <div class="summary">
+
+                    <p>Total Tasks: <strong>{{ total }}</strong></p>
+
+                    <p>Completed Tasks: <strong>{{ completed }}</strong></p>
+
+                    <p>Pending Tasks: <strong>{{ pending }}</strong></p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>
