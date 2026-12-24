@@ -22,6 +22,10 @@ The application supports multiple users, allowing each user to register, log in,
 
 ![Student Task Manager Dashboard](screenshots/Screenshot%20(22).png)
 
+### Login Page
+
+![Student Task Manager Login](screenshots/Screenshot%20(23).png)
+
 ## Technologies Used
 
 - Python
