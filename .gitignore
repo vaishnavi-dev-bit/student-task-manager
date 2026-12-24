@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .env
 tasks.db
+tasks_backup.db
