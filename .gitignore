@@ -5,3 +5,4 @@ __pycache__/
 .env
 tasks.db
 tasks_backup.db
+tasks_backup.db.db
