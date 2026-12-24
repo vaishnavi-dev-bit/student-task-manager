@@ -6,6 +6,7 @@ The application supports multiple users, allowing each user to register, log in,
 
 ## Features
 
+
 - **User Registration:** Create a new account using a username and password.
 - **User Login & Logout:** Secure authentication with session management.
 - **Password Hashing:** Passwords are stored securely as hashes.
@@ -17,6 +18,9 @@ The application supports multiple users, allowing each user to register, log in,
 - **Duplicate Prevention:** Prevent duplicate task names for the same user.
 - **Task Summary:** View total, completed, and pending tasks.
 - **Data Persistence:** Store user accounts and tasks using SQLite.
+- ## Application Screenshot
+
+![Student Task Manager Dashboard](screenshots/Screenshot%20(22).png)
 
 ## Technologies Used
 
